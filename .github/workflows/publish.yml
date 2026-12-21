@@ -1,6 +1,7 @@
 name: publish
 
 on:
+  pull_request:
   workflow_dispatch:
     inputs:
       repository:
@@ -76,6 +77,7 @@ jobs:
 
   publish:
     name: 'Upload to PyPI/TestPyPI'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     needs: [build_wheels, build_sdist]
     environment: ${{ github.event.inputs.repository }}
